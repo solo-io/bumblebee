@@ -12,6 +12,9 @@ jobs:
   release-assets:
     name: Github Release Assets
     runs-on: ubuntu-24.04
+    permissions:
+      actions: write # cancel previous runs
+      contents: write # upload release assets
     steps:
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.4.0
@@ -33,7 +36,7 @@ jobs:
       - name: Upload Assets
         run: make upload-github-release-assets
         env:
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           TAGGED_VERSION: ${{ github.event.release.tag_name }}
 
   push-builder-images:
